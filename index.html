@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionário sobre a Merenda Escolar</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:#333;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+    overflow:hidden;
+    position:relative;
+}
+
+.hero::before{
+    content:"🍎 🥪 🍌 🥛 🥕 🍞";
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:2rem;
+    opacity:0.3;
+}
+
+.hero::after{
+    content:"🥗 🍇 🍉 🧃 🥪 🍎";
+    position:absolute;
+    bottom:20px;
+    right:20px;
+    font-size:2rem;
+    opacity:0.3;
+}
+
+.container{
+    max-width:1200px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+}
+
+.texto{
+    flex:1;
+}
+
+.texto h1{
+    font-size:3rem;
+    color:#ff7b00;
+    margin-bottom:20px;
+}
+
+.texto p{
+    font-size:1.2rem;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#ff7b00;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:40px;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.ilustracao{
+    flex:1;
+    text-align:center;
+    font-size:10rem;
+}
+
+.questionario{
+    display:none;
+    max-width:900px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.questionario h2{
+    text-align:center;
+    color:#ff7b00;
+    margin-bottom:20px;
+}
+
+.pergunta{
+    background:#f8f8f8;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:15px;
+}
+
+.pergunta p{
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.opcoes{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.opcoes label{
+    background:white;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    border:2px solid #ddd;
+}
+
+.opcoes label:hover{
+    border-color:#ff7b00;
+}
+
+.enviar{
+    display:block;
+    margin:30px auto;
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+.final{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.final h1{
+    color:#28a745;
+    margin-bottom:15px;
+}
+
+@media(max-width:800px){
+    .container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .texto h1{
+        font-size:2.2rem;
+    }
+
+    .ilustracao{
+        font-size:7rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero" id="inicio">
+    <div class="container">
+
+        <div class="texto">
+            <h1>Questionário sobre a Merenda Escolar</h1>
+
+            <p>
+                Sua opinião é muito importante!
+                Responda às perguntas abaixo para ajudar
+                a avaliar a qualidade da merenda escolar.
+            </p>
+
+            <button class="btn" onclick="abrirQuestionario()">
+                Iniciar Pesquisa
+            </button>
+        </div>
+
+        <div class="ilustracao">
+            🍎🥪🥛
+        </div>
+
+    </div>
+</section>
+
+<section class="questionario" id="questionario">
+
+<h2>Pesquisa de Satisfação</h2>
+<p style="text-align:center;margin-bottom:25px;">
+Escala: 1 = Muito ruim | 2 = Ruim | 3 = Regular | 4 = Boa | 5 = Muito boa
+</p>
+<div class="pergunta">
+<p>1. Com que frequência você costuma merendar na escola?</p>
+<div class="opcoes">
+<label><input type="radio" name="p1" required> 1 - Nunca</label>
+<label><input type="radio" name="p1"> 2 - Raramente</label>
+<label><input type="radio" name="p1"> 3 - Às vezes</label>
+<label><input type="radio" name="p1"> 4 - Frequentemente</label>
+<label><input type="radio" name="p1"> 5 - Sempre</label>
+</div>
+</div>
+
+<div class="pergunta">
+<p>2. Como você avalia a qualidade da merenda escolar?</p>
+<div class="opcoes">
+<label><input type="radio" name="p2" required> 1</label>
+<label><input type="radio" name="p2"> 2</label>
+<label><input type="radio" name="p2"> 3</label>
+<label><input type="radio" name="p2"> 4</label>
+<label><input type="radio" name="p2"> 5</label>
+</div>
+</div>
+
+<div class="pergunta">
+<p>3. Como voce avalia o ambiente onde a merenda é servida?</p>
+<div class="opcoes">
+<label><input type="radio" name="p3" required> 1 desagradavel</label>
+<label><input type="radio" name="p3"> 2 ruim</label>
+<label><input type="radio" name="p3"> 3 mediano</label>
+<label><input type="radio" name="p3"> 4 bom</label>
+<label><input type="radio" name="p3"> 5 agradavel</label>
+</div>
+</div>
+
+<div class="pergunta">
+<p>4. Como você avalia a quantidade de merenda oferecida por refeição?</p>
+<div class="opcoes">
+<label><input type="radio" name="p4" required> 1</label>
+<label><input type="radio" name="p4"> 2</label>
+<label><input type="radio" name="p4"> 3</label>
+<label><input type="radio" name="p4"> 4</label>
+<label><input type="radio" name="p4"> 5</label>
+</div>
+</div>
+
+<div class="pergunta">
+<p>5. Como você avalia a variedade de opções disponíveis na merenda escolar?</p>
+<div class="opcoes">
+<label><input type="radio" name="p5" required> 1</label>
+<label><input type="radio" name="p5"> 2</label>
+<label><input type="radio" name="p5"> 3</label>
+<label><input type="radio" name="p5"> 4</label>
+<label><input type="radio" name="p5"> 5</label>
+</div>
+</div>
+
+<div class="pergunta">
+<p>6. Como você avalia a temperatura dos alimentos servidos (quentes ou frios adequadamente)?</p>
+<div class="opcoes">
+<label><input type="radio" name="p6" required> 1</label>
+<label><input type="radio" name="p6"> 2</label>
+<label><input type="radio" name="p6"> 3</label>
+<label><input type="radio" name="p6"> 4</label>
+<label><input type="radio" name="p6"> 5</label>
+</div>
+</div>
+
+<div class="pergunta">
+<p>7. Você compreende o valor nutricional das refeições?</p>
+<div class="opcoes">
+<label><input type="radio" name="p7" required> 1 - Não compreendo nada</label>
+<label><input type="radio" name="p7"> 2 - Compreendo pouco</label>
+<label><input type="radio" name="p7"> 3 - Compreendo parcialmente</label>
+<label><input type="radio" name="p7"> 4 - Compreendo bem</label>
+<label><input type="radio" name="p7"> 5 - Compreendo totalmente</label>
+</div>
+</div>
+
+<div class="pergunta">
+<p>8. De modo geral, qual é o seu nível de satisfação com a merenda escolar?</p>
+<div class="opcoes">
+<label><input type="radio" name="p8" required> 1 - Muito insatisfeito</label>
+<label><input type="radio" name="p8"> 2 - Insatisfeito</label>
+<label><input type="radio" name="p8"> 3 - Regular</label>
+<label><input type="radio" name="p8"> 4 - Satisfeito</label>
+<label><input type="radio" name="p8"> 5 - Muito satisfeito</label>
+</div>
+</div>
+
+<button class="enviar" onclick="enviarFormulario()">
+Enviar Respostas
+</button>
+
+</section>
+
+<section class="final" id="final">
+<div>
+<h1>🎉 Obrigado pela participação!</h1>
+<p>
+Sua resposta foi registrada com sucesso.
+A sua opinião é muito importante para melhorar a merenda escolar.
+</p>
+</div>
+</section>
+
+<script>
+
+function abrirQuestionario(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("questionario").style.display="block";
+    window.scrollTo(0,0);
+}
+
+function enviarFormulario(){
+
+    for(let i=1;i<=8;i++){
+        let marcado = document.querySelector(`input[name="p${i}"]:checked`);
+
+        if(!marcado){
+            alert("Por favor, responda todas as perguntas.");
+            return;
+        }
+    }
+
+    document.getElementById("questionario").style.display="none";
+    document.getElementById("final").style.display="flex";
+
+    window.scrollTo(0,0);
+}
+
+</script>
+
+</body>
+</html>
